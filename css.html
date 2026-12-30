@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Namiroh Travelindo - Cabang Tanggulangin</title>
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --accent: #d4af37;
+      --bg: #f8f9fa;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), #093520);
+      color: #fff;
+      text-align: center;
+      padding: 3.5rem 1.25rem;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      color: #e5e7eb;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+    h2 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--primary);
+    }
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .card .highlight {
+      color: #b45309;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .card ul {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+    .card ul li {
+      padding: 0.25rem 0;
+    }
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--primary-light);
+      font-weight: bold;
+    }
+    .contact-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-top: 2rem;
+    }
+    .contact-box p { margin-bottom: 0.75rem; color: #374151; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Cabang Tanggulangin</span>
+    <h1>An Namiroh Travelindo</h1>
+    <p>Layanan Umroh & Haji terpercaya dengan bimbingan penuh sesuai sunnah, fasilitas nyaman, dan kemudahan pendaftaran untuk masyarakat Tanggulangin & sekitarnya.</p>
+    <a class="btn" href="https://wa.me/628XXXXXXXXXX?text=Assalamualaikum,%20saya%20ingin%20info%20paket%20umroh%20An%20Namiroh%20Tanggulangin" target="_blank">
+      Konsultasi via WhatsApp
+    </a>
+  </header>
+
+  <main class="container">
+    <h2>Program Unggulan</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Umroh Akhir Tahun</h3>
+        <p class="highlight">Durasi 16 Hari • Keberangkatan Desember</p>
+        <ul>
+          <li>Tiket pesawat PP (Surabaya – Jeddah)</li>
+          <li>Hotel nyaman di Makkah & Madinah</li>
+          <li>Makan 3x sehari</li>
+          <li>Muthowwif & Tour Leader berpengalaman</li>
+        </ul>
+        <a class="btn" href="https://wa.me/628XXXXXXXXXX?text=Assalamualaikum,%20minta%20info%20Umroh%20Akhir%20Tahun%20Cabang%20Tanggulangin" target="_blank">Tanya Jadwal & Harga</a>
+      </div>
+
+      <div class="card">
+        <h3>Promo Umroh Ramadhan</h3>
+        <p class="highlight">Durasi 12–16 Hari • DP 5 Juta</p>
+        <ul>
+          <li>Berangkat cukup DP 5 JT dulu</li>
+          <li>Pelunasan setelah pulang via Amitra Syariah</li>
+          <li>Tiket Lion Air Surabaya – Jeddah</li>
+          <li>Hotel, makan, muthowwif & tour leader</li>
+        </ul>
+        <a class="btn" href="https://wa.me/628XXXXXXXXXX?text=Assalamualaikum,%20minta%20info%20Promo%20Umroh%20Ramadhan%20DP%205%20JT" target="_blank">Daftar Sekarang</a>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h2>Kantor Cabang Tanggulangin</h2>
+      <p><strong>Alamat:</strong> [Isi alamat lengkap kantor cabang Tanggulangin di sini]</p>
+      <p><strong>Jam Layanan:</strong> Senin – Sabtu, 08.00 – 16.00 WIB</p>
+      <p><strong>WhatsApp:</strong> +62 8XX-XXXX-XXXX</p>
+      <br />
+      <a class="btn" href="https://maps.google.com" target="_blank">Buka di Google Maps</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 An Namiroh Travelindo – Cabang Tanggulangin. All rights reserved.
+  </footer>
+
+</body>
+</html>
