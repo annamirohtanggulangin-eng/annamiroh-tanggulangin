@@ -4,572 +4,380 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>An-Namiroh Travelindo — Cabang Tanggulangin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --emerald-deep: #041d17;
-      --emerald-mid: #0a3a2e;
-      --gold-1: #d4af37;
-      --gold-2: #f7e7b4;
-      --text-light: #f8f6f0;
-      --text-muted: #c8cfc9;
-      --glass: rgba(10, 42, 34, 0.55);
-      --border-gold: rgba(212, 175, 55, 0.35);
+      --bg-ivory: #fbf8f1;
+      --bg-champagne: #f2ece0;
+      --surface: #ffffff;
+      --emerald-ink: #15382e;
+      --emerald-soft: #265446;
+      --gold-soft: #b68d3e;
+      --gold-line: rgba(182, 141, 62, 0.28);
+      --text-muted: #4b5c56;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #0d4738 0%, #041d17 60%, #02110d 100%);
-      color: var(--text-light);
-      overflow-x: hidden;
-      line-height: 1.65;
+      background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-champagne) 100%);
+      color: var(--emerald-ink);
+      font-size: 17px;
+      line-height: 1.75;
     }
 
-    /* 3D Canvas Hero */
-    #hero-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Color Grading Overlay */
-    .cinema-grade {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.08), transparent 55%),
-        linear-gradient(180deg, rgba(2, 17, 13, 0.15) 0%, rgba(2, 17, 13, 0.85) 100%);
-    }
-
-    header, main, footer { position: relative; z-index: 2; }
-
-    /* Navbar */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 6%;
-      backdrop-filter: blur(12px);
-      background: rgba(4, 29, 23, 0.5);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 18px 6%;
+      background: rgba(251, 248, 241, 0.94);
+      border-bottom: 1px solid var(--gold-line);
       position: sticky;
       top: 0;
       z-index: 10;
     }
     .brand {
       font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, var(--gold-1), var(--gold-2), var(--gold-1));
-      -webkit-background-clip: text;
-      color: transparent;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      color: var(--emerald-ink);
       font-weight: 700;
     }
     .nav-links a {
-      color: var(--text-light);
+      color: var(--emerald-soft);
       text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.9rem;
-      opacity: 0.85;
-      transition: 0.3s;
+      margin-left: 22px;
+      font-size: 0.98rem;
+      font-weight: 600;
     }
-    .nav-links a:hover { color: var(--gold-2); opacity: 1; }
+    .nav-links a:hover { color: var(--gold-soft); }
 
-    /* Hero Section */
     .hero {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      padding: 76px 6% 64px;
       text-align: center;
-      padding: 60px 6%;
+      max-width: 960px;
+      margin: 0 auto;
     }
     .badge {
       display: inline-block;
-      padding: 6px 18px;
+      padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 55, 0.1);
-      color: var(--gold-2);
-      font-size: 0.8rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
+      background: #efe6d5;
+      border: 1px solid var(--gold-line);
+      color: var(--emerald-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
     .hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.1rem, 5vw, 4rem);
-      line-height: 1.18;
-      max-width: 900px;
-      background: linear-gradient(120deg, #ffffff 10%, var(--gold-2) 55%, var(--gold-1) 100%);
-      -webkit-background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.25;
+      color: var(--emerald-ink);
+      margin-bottom: 18px;
     }
     .hero p {
-      max-width: 650px;
-      margin: 22px auto 34px;
       color: var(--text-muted);
-      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1.08rem;
     }
 
-    /* Luxury Button + Click Ripple */
-    .btn-gold {
-      position: relative;
-      overflow: hidden;
+    .btn-primary, .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 14px 32px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), #b88a1e);
-      color: #052119;
+      justify-content: center;
+      padding: 15px 28px;
+      border-radius: 14px;
       font-weight: 700;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      font-size: 1rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 40px rgba(247, 231, 180, 0.55);
+    .btn-primary {
+      background: var(--emerald-ink);
+      color: var(--bg-ivory);
+      border: 1px solid var(--emerald-ink);
     }
-    .btn-outline {
-      display: inline-flex;
-      padding: 13px 28px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      color: var(--gold-2);
-      text-decoration: none;
+    .btn-primary:hover { background: var(--emerald-soft); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--emerald-ink);
+      border: 1px solid var(--gold-soft);
       margin-left: 12px;
-      background: rgba(10, 42, 34, 0.4);
-      backdrop-filter: blur(8px);
-      transition: 0.25s;
     }
-    .btn-outline:hover { background: rgba(212, 175, 55, 0.15); }
+    .btn-secondary:hover { background: #f6f0e4; }
 
-    .ripple {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      animation: rippleAnim 0.65s linear;
-      background: rgba(255, 255, 255, 0.65);
-      pointer-events: none;
-    }
-    @keyframes rippleAnim {
-      to { transform: scale(4); opacity: 0; }
-    }
-
-    /* Sections */
     section {
-      padding: 80px 6%;
-      max-width: 1200px;
+      padding: 64px 6%;
+      max-width: 1160px;
       margin: 0 auto;
     }
     .sec-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
       text-align: center;
-      color: var(--gold-2);
-      margin-bottom: 12px;
+      color: var(--emerald-ink);
+      margin-bottom: 10px;
     }
     .sec-sub {
       text-align: center;
       color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 44px;
+      max-width: 660px;
+      margin: 0 auto 38px;
     }
 
-    /* Glass Cards */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 24px;
+      align-items: start;
     }
     .card {
-      background: var(--glass);
-      border: 1px solid var(--border-gold);
+      background: var(--surface);
+      border: 1px solid var(--gold-line);
       border-radius: 20px;
       padding: 28px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold-2);
+      box-shadow: 0 10px 28px rgba(21, 56, 46, 0.06);
     }
     .card h3 {
       font-family: 'Cinzel', serif;
-      color: var(--gold-2);
+      color: var(--emerald-ink);
+      font-size: 1.25rem;
       margin-bottom: 10px;
-      font-size: 1.2rem;
     }
     .price {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: #fff;
-      margin: 12px 0;
+      color: var(--gold-soft);
+      margin: 10px 0 14px;
     }
     .card ul {
       list-style: none;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .card ul li { margin-bottom: 8px; }
-    .card ul li::before { content: "✦ "; color: var(--gold-1); }
+    .card ul li::before { content: "• "; color: var(--gold-soft); font-weight: 700; }
 
-    /* FAQ */
     .faq-item {
-      background: var(--glass);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--gold-line);
+      border-radius: 16px;
       margin-bottom: 14px;
       overflow: hidden;
-      backdrop-filter: blur(10px);
     }
     .faq-q {
       width: 100%;
       text-align: left;
-      padding: 18px 22px;
+      padding: 20px 24px;
       background: none;
       border: none;
-      color: var(--text-light);
-      font-size: 1rem;
-      font-weight: 600;
+      color: var(--emerald-ink);
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
+      display: none;
+      padding: 0 24px 20px;
       color: var(--text-muted);
-      padding: 0 22px;
     }
-    .faq-item.active .faq-a { max-height: 200px; padding: 0 22px 18px; }
+    .faq-item.active .faq-a { display: block; }
 
-    /* Footer */
+    .wa-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .wa-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-line);
+      background: var(--bg-ivory);
+      color: var(--emerald-ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .wa-link:hover { border-color: var(--emerald-ink); }
+
+    .map-box {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--gold-line);
+      background: var(--surface);
+    }
+    .map-box iframe { width: 100%; height: 360px; border: 0; display: block; }
+
     footer {
       text-align: center;
-      padding: 50px 6%;
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
-      background: rgba(2, 17, 13, 0.75);
-      backdrop-filter: blur(12px);
+      padding: 44px 6%;
+      background: #efe9dc;
+      border-top: 1px solid var(--gold-line);
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.96rem;
     }
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .btn-outline { margin-left: 0; margin-top: 12px; }
+      .btn-secondary { margin-left: 0; margin-top: 12px; width: 100%; }
+      .btn-primary { width: 100%; }
     }
   </style>
 </head>
 <body>
-
-  <!-- 3D WebGL Background -->
-  <canvas id="hero-canvas"></canvas>
-  <div class="cinema-grade"></div>
-
-  <header>
-    <nav>
-      <div class="brand">AN-NAMIROH TANGGULANGIN</div>
-      <div class="nav-links">
-        <a href="#keunggulan">Keunggulan</a>
-        <a href="#paket">Paket Umroh</a>
-        <a href="#faq">FAQ</a>
-        <a href="#kontak">Kontak</a>
-      </div>
-    </nav>
-  </header>
+  <nav>
+    <div class="brand">AN-NAMIROH TANGGULANGIN</div>
+    <div class="nav-links">
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#paket">Paket Umroh</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Lokasi &amp; WA</a>
+    </div>
+  </nav>
 
   <main>
     <section class="hero">
       <div class="badge">Resmi Terdaftar Kemenag RI • Cabang Tanggulangin</div>
-      <h1>Perjalanan Suci Berkelas, Tenang & Terbimbing</h1>
-      <p>Layanan Umroh & Haji Khusus bersama An-Namiroh Travelindo cabang Tanggulangin. Fasilitas hotel nyaman, bimbingan manasik intensif, dan pendampingan penuh dari tanah air hingga Tanah Suci.</p>
+      <h1>Perjalanan Suci yang Tenang, Nyaman, dan Terbimbing</h1>
+      <p>Layanan Umroh &amp; Haji Khusus bersama An-Namiroh Travelindo Cabang Tanggulangin. Dirancang dengan alur informasi jelas, pendampingan ramah lansia, dan fasilitas yang terjaga.</p>
       <div>
-        <a href="https://wa.me/NOMOR_WA_ADMIN?text=Assalamu'alaikum%20Admin%20An-Namiroh%20Tanggulangin,%20saya%20ingin%20tanya%20paket%20Umroh" target="_blank" class="btn-gold ripple-btn">Konsultasi via WhatsApp</a>
-        <a href="#paket" class="btn-outline">Lihat Pilihan Paket</a>
+        <a href="https://wa.me/6283852155055?text=Assalamu'alaikum%20Berlina%20(Admin%20An-Namiroh%20Tanggulangin),%20saya%20ingin%20tanya%20paket%20Umroh" target="_blank" class="btn-primary">Chat WA Berlina (0838-5215-5055)</a>
+        <a href="#kontak" class="btn-secondary">Lihat Alamat &amp; Peta</a>
       </div>
     </section>
 
     <section id="keunggulan">
       <h2 class="sec-title">Mengapa An-Namiroh Tanggulangin?</h2>
-      <p class="sec-sub">Semua kebutuhan jamaah kami rancang agar ibadah terasa lebih khusyuk tanpa rasa khawatir.</p>
+      <p class="sec-sub">Pendampingan penuh dari proses pendaftaran hingga kepulangan agar jamaah dan keluarga merasa tenang.</p>
       <div class="grid-3">
         <div class="card">
-          <h3>Legalitas & Amanah</h3>
-          <p>Izin resmi Kemenag RI dengan kepastian jadwal keberangkatan, tiket pesawat, dan visa yang transparan sejak awal pendaftaran.</p>
+          <h3>Legalitas Resmi &amp; Jelas</h3>
+          <p>Terdaftar resmi dengan jadwal, maskapai, dan rincian biaya yang transparan sejak awal.</p>
         </div>
         <div class="card">
-          <h3>Bimbingan Sesuai Sunnah</h3>
-          <p>Didampingi muthawif berpengalaman dan pembimbing dari tim Tanggulangin mulai dari manasik hingga kepulangan.</p>
+          <h3>Ramah Jamaah Berusia</h3>
+          <p>Didampingi pembimbing dan tim lokal yang sabar membantu mulai manasik hingga mobilitas di Tanah Suci.</p>
         </div>
         <div class="card">
-          <h3>Fasilitas Premium</h3>
-          <p>Akomodasi hotel nyaman dekat Masjidil Haram & Masjid Nabawi, makan 3x sehari menu Indonesia, serta transportasi bus AC VIP.</p>
+          <h3>Akomodasi Nyaman</h3>
+          <p>Pilihan hotel yang tertata, konsumsi menu Indonesia, serta koordinasi rombongan yang rapi.</p>
         </div>
       </div>
     </section>
 
     <section id="paket">
-      <h2 class="sec-title">Pilihan Paket Unggulan</h2>
-      <p class="sec-sub">Tersedia kemudahan DP mulai Rp 5 Juta dan cicilan fleksibel sampai menjelang keberangkatan.</p>
+      <h2 class="sec-title">Pilihan Paket Umroh</h2>
+      <p class="sec-sub">Tersedia opsi DP ringan dan konsultasi jadwal sesuai kesiapan keluarga.</p>
       <div class="grid-3">
         <div class="card">
           <h3>Umroh Reguler</h3>
           <div class="price">Mulai Rp 28 JT-an</div>
           <ul>
             <li>Durasi 12 Hari</li>
-            <li>Hotel Bintang 3/4 Nyaman</li>
-            <li>Makan 3x Sehari Menu Indonesia</li>
-            <li>Free Perlengkapan & Manasik</li>
+            <li>Hotel Nyaman &amp; Terarah</li>
+            <li>Konsumsi 3x Sehari</li>
+            <li>Manasik &amp; Perlengkapan</li>
           </ul>
-          <a href="https://wa.me/NOMOR_WA_ADMIN?text=Halo%20Admin,%20saya%20tertarik%20Paket%20Umroh%20Reguler" class="btn-gold ripple-btn" style="width:100%; justify-content:center;">Tanya Jadwal</a>
+          <a href="https://wa.me/6283852155055?text=Halo%20Berlina,%20saya%20ingin%20info%20Paket%20Umroh%20Reguler" target="_blank" class="btn-primary" style="width:100%;">Tanya Paket Reguler</a>
         </div>
         <div class="card">
           <h3>Umroh Akhir Tahun</h3>
           <div class="price">Mulai Rp 34 JT-an</div>
           <ul>
             <li>Durasi 16 Hari (Desember)</li>
-            <li>Pesawat Nyaman & Hotel Dekat</li>
-            <li>City Tour Makkah, Madinah & Thaif</li>
-            <li>Pendampingan Penuh Tim Lokal</li>
+            <li>Ziarah Makkah, Madinah &amp; Thaif</li>
+            <li>Pendampingan Tim Lokal</li>
+            <li>Jadwal Terkoordinasi</li>
           </ul>
-          <a href="https://wa.me/NOMOR_WA_ADMIN?text=Halo%20Admin,%20saya%20tertarik%20Paket%20Umroh%20Akhir%20Tahun" class="btn-gold ripple-btn" style="width:100%; justify-content:center;">Amankan Seat</a>
+          <a href="https://wa.me/6283852155055?text=Halo%20Berlina,%20saya%20ingin%20info%20Paket%20Umroh%20Akhir%20Tahun" target="_blank" class="btn-primary" style="width:100%;">Tanya Jadwal</a>
         </div>
         <div class="card">
           <h3>Promo Ramadhan</h3>
           <div class="price">Mulai Rp 36 JT-an</div>
           <ul>
             <li>Durasi 12–16 Hari</li>
-            <li>Suasana Ibadah Awal/Akhir Ramadhan</li>
-            <li>Sahur & Buka Puasa Terjadwal</li>
-            <li>DP Ringan Mulai 5 Juta</li>
+            <li>Sahur &amp; Buka Terjadwal</li>
+            <li>DP Mulai Rp 5 Juta</li>
+            <li>Bimbingan Ibadah Intensif</li>
           </ul>
-          <a href="https://wa.me/NOMOR_WA_ADMIN?text=Halo%20Admin,%20saya%20tertarik%20Promo%20Umroh%20Ramadhan" class="btn-gold ripple-btn" style="width:100%; justify-content:center;">Booking Promo</a>
+          <a href="https://wa.me/6283852155055?text=Halo%20Berlina,%20saya%20ingin%20info%20Promo%20Ramadhan" target="_blank" class="btn-primary" style="width:100%;">Konsultasi Promo</a>
         </div>
       </div>
     </section>
 
     <section id="faq">
-      <h2 class="sec-title">Pertanyaan yang Sering Ditanyakan</h2>
-      <p class="sec-sub">Semua info penting sebelum Anda memutuskan berangkat bersama kami.</p>
-      <div class="faq-item">
-        <button class="faq-q">Apa saja syarat pendaftaran Umroh? <span>+</span></button>
-        <div class="faq-a">Cukup fotokopi KTP, KK, buku nikah/akta lahir, paspor yang masih berlaku minimal 7 bulan, dan pas foto background putih. Belum punya paspor? Tim kami siap bantu pengurusan.</div>
+      <h2 class="sec-title">Pertanyaan Umum (FAQ)</h2>
+      <p class="sec-sub">Jawaban singkat untuk hal-hal yang paling sering ditanyakan jamaah.</p>
+      <div class="faq-item active">
+        <button class="faq-q">Apa saja syarat pendaftaran Umroh? <span>−</span></button>
+        <div class="faq-a">Fotokopi KTP, KK, buku nikah atau akta lahir, paspor aktif minimal 7 bulan, dan pas foto. Jika belum memiliki paspor, admin siap membantu mengarahkan.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Bagaimana sistem pembayaran & DP? <span>+</span></button>
-        <div class="faq-a">Pendaftaran bisa dikunci dengan DP mulai Rp 5.000.000 saja. Sisa pelunasan dapat dicicil dengan nyaman maksimal H-30 sebelum tanggal keberangkatan.</div>
+        <button class="faq-q">Bagaimana sistem DP dan pembayaran? <span>+</span></button>
+        <div class="faq-a">Pendaftaran dapat dimulai dengan DP sesuai ketentuan program, lalu pelunasan bertahap sebelum keberangkatan.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Di mana lokasi kantor An-Namiroh Tanggulangin? <span>+</span></button>
-        <div class="faq-a">ALAMAT_KANTOR_TANGGULANGIN. Silakan hubungi admin terlebih dahulu untuk konfirmasi jam kunjungan dan konsultasi tatap muka.</div>
+        <button class="faq-q">Di mana lokasi kantor Tanggulangin? <span>+</span></button>
+        <div class="faq-a">DS. Kalitengah Utara RT 06 RW 01 Tanggulangin Sidoarjo. Silakan hubungi WA terlebih dahulu untuk memastikan jam kunjungan.</div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2 class="sec-title">Kontak Resmi &amp; Lokasi Kantor</h2>
+      <p class="sec-sub">DS. Kalitengah Utara RT 06 RW 01 Tanggulangin Sidoarjo</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hubungi Tim Tanggulangin</h3>
+          <p style="color:var(--text-muted);">Silakan pilih kontak di bawah untuk konsultasi langsung via WhatsApp.</p>
+          <div class="wa-stack">
+            <a class="wa-link" href="https://wa.me/6283852155055?text=Assalamu'alaikum%20Berlina,%20saya%20mau%20konsultasi%20Umroh%20An-Namiroh%20Tanggulangin" target="_blank">
+              <span>Berlina (Admin)</span>
+              <span>0838-5215-5055 ↗</span>
+            </a>
+            <a class="wa-link" href="https://wa.me/6282139911178?text=Assalamu'alaikum%20Pak%20Annas,%20saya%20mau%20tanya%20info%20An-Namiroh%20Tanggulangin" target="_blank">
+              <span>Pak Annas</span>
+              <span>+62 821-3991-1178 ↗</span>
+            </a>
+          </div>
+          <div style="margin-top:18px;">
+            <a class="btn-secondary" style="margin-left:0;" href="https://www.google.com/maps/search/?api=1&query=DS.+Kalitengah+Utara+RT+06+RW+01+Tanggulangin+Sidoarjo" target="_blank">Buka Rute di Google Maps ↗</a>
+          </div>
+        </div>
+        <div class="map-box">
+          <iframe
+            title="Peta An-Namiroh Tanggulangin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=DS.%20Kalitengah%20Utara%20RT%2006%20RW%2001%20Tanggulangin%20Sidoarjo&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="kontak">
-    <div class="brand" style="margin-bottom:10px;">AN-NAMIROH TRAVELINDO</div>
-    <p>Cabang Tanggulangin • ALAMAT_KANTOR_TANGGULANGIN</p>
-    <p style="margin-top:8px;">WhatsApp Admin: <strong>+NOMOR_WA_ADMIN</strong></p>
-    <p style="margin-top:18px; font-size:0.8rem; opacity:0.7;">© 2027 An-Namiroh Travelindo Cabang Tanggulangin</p>
+  <footer>
+    <strong>AN-NAMIROH TRAVELINDO — CABANG TANGGULANGIN</strong>
+    <p style="margin-top:6px;">DS. Kalitengah Utara RT 06 RW 01 Tanggulangin Sidoarjo</p>
+    <p style="margin-top:6px;">WA Berlina: 0838-5215-5055 • WA Pak Annas: +62 821-3991-1178</p>
   </footer>
 
-  <!-- Click Ripple & FAQ Script -->
   <script>
-    document.querySelectorAll('.ripple-btn').forEach(btn => {
-      btn.addEventListener('click', function (e) {
-        const circle = document.createElement('span');
-        const diameter = Math.max(this.clientWidth, this.clientHeight);
-        circle.style.width = circle.style.height = `${diameter}px`;
-        const rect = this.getBoundingClientRect();
-        circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
-        circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
-        circle.classList.add('ripple');
-        const old = this.getElementsByClassName('ripple')[0];
-        if (old) old.remove();
-        this.appendChild(circle);
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const active = item.classList.toggle('active');
+        btn.querySelector('span').textContent = active ? '−' : '+';
       });
-    });
-
-    document.querySelectorAll('.faq-q').forEach(q => {
-      q.addEventListener('click', () => {
-        q.parentElement.classList.toggle('active');
-      });
-    });
-  </script>
-
-  <!-- Three.js: Procedural Instancing, PBR Material, Planar Reflection Feel, Volumetric Light, Bloom & Color Grading -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-
-    const canvas = document.getElementById('hero-canvas');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x041d17, 0.045);
-
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 2.2, 11);
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-
-    // Post-processing: Emissive Bloom
-    const composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.55, 0.8, 0.35
-    );
-    composer.addPass(bloomPass);
-
-    // Lighting (Volumetric feel)
-    const ambient = new THREE.AmbientLight(0x134e3e, 1.4);
-    scene.add(ambient);
-
-    const keyLight = new THREE.SpotLight(0xf7e7b4, 90, 40, Math.PI / 5, 0.7, 1.2);
-    keyLight.position.set(0, 10, 4);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.PointLight(0xd4af37, 25, 25);
-    rimLight.position.set(-5, 3, -4);
-    scene.add(rimLight);
-
-    // Volumetric light cone
-    const coneGeo = new THREE.ConeGeometry(7, 14, 32, 1, true);
-    const coneMat = new THREE.MeshBasicMaterial({
-      color: 0xf7e7b4,
-      transparent: true,
-      opacity: 0.04,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-    const lightCone = new THREE.Mesh(coneGeo, coneMat);
-    lightCone.position.set(0, 4, -2);
-    scene.add(lightCone);
-
-    // Glossy PBR Marble Floor (Reflection feel)
-    const floorGeo = new THREE.PlaneGeometry(40, 40);
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x052119,
-      metalness: 0.85,
-      roughness: 0.18
-    });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -2.2;
-    scene.add(floor);
-
-    // Central PBR Gold Ring Sculpture
-    const ringGeo = new THREE.TorusGeometry(2.6, 0.04, 24, 120);
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xd4af37,
-      metalness: 1.0,
-      roughness: 0.15,
-      emissive: 0xd4af37,
-      emissiveIntensity: 0.45
-    });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    ring.position.set(0, 1.1, -3.5);
-    scene.add(ring);
-
-    // Procedural Instancing: Floating Gold Dust
-    const count = 450;
-    const partGeo = new THREE.OctahedronGeometry(0.035, 0);
-    const partMat = new THREE.MeshStandardMaterial({
-      color: 0xf7e7b4,
-      emissive: 0xd4af37,
-      emissiveIntensity: 1.4,
-      metalness: 0.9,
-      roughness: 0.1
-    });
-    const instanced = new THREE.InstancedMesh(partGeo, partMat, count);
-    const dummy = new THREE.Object3D();
-    const seeds = [];
-    for (let i = 0; i < count; i++) {
-      seeds.push({
-        x: (Math.random() - 0.5) * 18,
-        y: Math.random() * 8 - 2,
-        z: (Math.random() - 0.5) * 14 - 2,
-        s: 0.5 + Math.random() * 1.6,
-        speed: 0.2 + Math.random() * 0.5,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-    scene.add(instanced);
-
-    // Mouse parallax
-    let mx = 0, my = 0;
-    window.addEventListener('mousemove', e => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 1.2;
-      my = (e.clientY / window.innerHeight - 0.5) * 0.6;
-    });
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      ring.rotation.z = t * 0.08;
-      ring.rotation.y = Math.sin(t * 0.25) * 0.15;
-
-      for (let i = 0; i < count; i++) {
-        const d = seeds[i];
-        dummy.position.set(
-          d.x + Math.sin(t * d.speed + d.phase) * 0.35,
-          d.y + Math.cos(t * d.speed * 0.8 + d.phase) * 0.35,
-          d.z
-        );
-        dummy.rotation.set(t * d.speed, t * d.speed * 0.5, 0);
-        dummy.scale.setScalar(d.s);
-        dummy.updateMatrix();
-        instanced.setMatrixAt(i, dummy.matrix);
-      }
-      instanced.instanceMatrix.needsUpdate = true;
-
-      camera.position.x += (mx - camera.position.x) * 0.03;
-      camera.position.y += (2.2 - my - camera.position.y) * 0.03;
-      camera.lookAt(0, 0.8, -3);
-
-      composer.render();
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      composer.setSize(window.innerWidth, window.innerHeight);
     });
   </script>
 </body>
