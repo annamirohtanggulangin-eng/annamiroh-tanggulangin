@@ -146,6 +146,11 @@
       border-radius: 20px;
       padding: 28px;
       box-shadow: 0 10px 28px rgba(21, 56, 46, 0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(21, 56, 46, 0.1);
     }
     .card h3 {
       font-family: 'Cinzel', serif;
@@ -225,6 +230,18 @@
       border-top: 1px solid var(--gold-line);
       color: var(--text-muted);
       font-size: 0.96rem;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .hero .badge {
+      animation: softFloat 6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero .badge, .card { animation: none; transition: none; }
     }
 
     @media (max-width: 640px) {
@@ -373,29 +390,6 @@
 
   <script>
     document.querySelectorAll('.faq-q').forEach(btn => {
-
-      @keyframes softFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-.hero .badge {
-  animation: softFloat 6s ease-in-out infinite;
-}
-
-.card {
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 32px rgba(21, 56, 46, 0.1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero .badge, .card { animation: none; transition: none; }
-}
-    
       btn.addEventListener('click', () => {
         const item = btn.parentElement;
         const active = item.classList.toggle('active');
